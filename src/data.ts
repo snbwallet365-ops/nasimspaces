@@ -10,6 +10,7 @@ export type Work = {
   external?: string;
   externalLabel?: string;
   repo?: string;
+  noFrame?: boolean;
 };
 
 export type Experience = {
@@ -140,6 +141,7 @@ export const works: Work[] = [
     ],
     external: "https://visahobe-os-visamotion.vercel.app",
     externalLabel: "Live app",
+    noFrame: true,
   },
   {
     id: "visahobe-ai",

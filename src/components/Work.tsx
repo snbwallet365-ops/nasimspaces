@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { works as worksData, type Work as WorkType } from "@/data";
 import { ArrowRight, ArrowUpRight, Check, Modal, Plus } from "./ui";
 
-function LiveFrame({ src, label, image }: { src: string; label: string; image: string }) {
+function LiveFrame({ src, label, image, noFrame }: { src: string; label: string; image: string; noFrame?: boolean }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0.5);
   const [loaded, setLoaded] = useState(false);
@@ -30,7 +30,7 @@ function LiveFrame({ src, label, image }: { src: string; label: string; image: s
   return (
     <div ref={boxRef} className="relative aspect-[16/10] w-full overflow-hidden bg-surface">
       <img src={image} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
-      {!compact && (
+      {!compact && !noFrame && (
         <iframe
           src={src}
           title={`${label} live preview`}
@@ -55,9 +55,9 @@ function LiveFrame({ src, label, image }: { src: string; label: string; image: s
         Open live
         <ArrowUpRight size={11} />
       </a>
-      {(failed || compact) && (
+      {(failed || compact || noFrame) && (
         <span className="absolute left-4 top-12 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-soft shadow-sm backdrop-blur">
-          {failed ? "Preview blocked here · open live" : "Tap open live for the real app"}
+          {failed || noFrame ? "Screenshot preview · open live for the app" : "Tap open live for the real app"}
         </span>
       )}
       <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" aria-hidden />
@@ -76,7 +76,7 @@ function ProjectDetail({ work, onClose, onStart }: { work: WorkType; onClose: ()
   return (
     <Modal open onClose={onClose} label={`${work.name} case study`} className="max-w-[860px]">
       {work.external ? (
-        <LiveFrame src={work.external} label={work.tags.join(" · ")} image={work.image} />
+        <LiveFrame src={work.external} label={work.tags.join(" · ")} image={work.image} noFrame={work.noFrame} />
       ) : (
         <div className="relative">
           <img src={work.image} alt={`${work.name} — ${work.tags.join(", ")}`} className="aspect-[16/10] w-full object-cover" />

@@ -7,6 +7,11 @@ function LiveFrame({ src, label, image }: { src: string; label: string; image: s
   const [scale, setScale] = useState(0.5);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    setCompact(window.innerWidth < 640);
+  }, []);
 
   useEffect(() => {
     const el = boxRef.current;
@@ -15,7 +20,7 @@ function LiveFrame({ src, label, image }: { src: string; label: string; image: s
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(el);
-    const timer = window.setTimeout(() => setFailed((previous) => previous || !loaded), 12000);
+    const timer = window.setTimeout(() => setFailed((previous) => previous || !loaded), 6000);
     return () => {
       observer.disconnect();
       window.clearTimeout(timer);
@@ -25,15 +30,17 @@ function LiveFrame({ src, label, image }: { src: string; label: string; image: s
   return (
     <div ref={boxRef} className="relative aspect-[16/10] w-full overflow-hidden bg-surface">
       <img src={image} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
-      <iframe
-        src={src}
-        title={`${label} live preview`}
-        loading="lazy"
-        onLoad={() => setLoaded(true)}
-        className="absolute left-0 top-0 origin-top-left border-0 bg-white transition-opacity duration-500"
-        style={{ width: 1440, height: 900, transform: `scale(${scale})`, opacity: loaded && !failed ? 1 : 0 }}
-        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
-      />
+      {!compact && (
+        <iframe
+          src={src}
+          title={`${label} live preview`}
+          loading="lazy"
+          onLoad={() => setLoaded(true)}
+          className="absolute left-0 top-0 origin-top-left border-0 bg-white transition-opacity duration-500"
+          style={{ width: 1440, height: 900, transform: `scale(${scale})`, opacity: loaded && !failed ? 1 : 0 }}
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+        />
+      )}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-black/35 to-transparent" aria-hidden />
       <span className="absolute left-4 top-3.5 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.12em] text-ink-deep shadow-sm backdrop-blur">
         <span className="lamp" />
@@ -48,6 +55,11 @@ function LiveFrame({ src, label, image }: { src: string; label: string; image: s
         Open live
         <ArrowUpRight size={11} />
       </a>
+      {(failed || compact) && (
+        <span className="absolute left-4 top-12 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-soft shadow-sm backdrop-blur">
+          {failed ? "Preview blocked here · open live" : "Tap open live for the real app"}
+        </span>
+      )}
       <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" aria-hidden />
       <div className="absolute bottom-4 left-5 flex flex-wrap gap-1.5">
         {label.split("·").map((tag) => (

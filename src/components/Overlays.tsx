@@ -61,7 +61,7 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
       "VERSION:2.0",
       "PRODID:-//Shariyar Nasim//Intro call//EN",
       "BEGIN:VEVENT",
-      `UID:${Date.now()}@aboichuk.com`,
+      `UID:${Date.now()}@nasimspaces.app`,
       `DTSTART;TZID=Asia/Dhaka:${startDay}T${pad(hours)}${pad(minutes)}00`,
       `DTEND;TZID=Asia/Dhaka:${endDay}T${pad(end.getHours())}${pad(end.getMinutes())}00`,
       "SUMMARY:Intro call — Shariyar Nasim",
@@ -290,8 +290,8 @@ export function BlogModal({ open, onClose }: { open: boolean; onClose: () => voi
 
       <div className="flex items-center justify-between gap-3 border-t border-line p-5 sm:px-8">
         <p className="text-[11.5px] text-soft">New notes go out when a project teaches me something.</p>
-        <a href="https://aboichuk.com/blog/" target="_blank" rel="noopener noreferrer" className="group inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-ink-deep">
-          Full blog
+        <a href="#work" onClick={onClose} className="group inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-ink-deep">
+          See the live apps
           <ArrowUpRight size={13} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>
       </div>
@@ -317,9 +317,9 @@ export function PrivacyModal({ open, onClose }: { open: boolean; onClose: () => 
           <div className="rounded-[14px] bg-surface p-3.5">
             <p className="flex items-start gap-2 text-ink">
               <Sparkle size={14} className="mt-0.5 shrink-0 text-[#c7b300]" />
-              The calendar booking is simulated for demonstration. For a real call, use{" "}
-              <a href="https://cal.com/andrii-boichuk/intro" target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2">
-                cal.com/andrii-boichuk/intro
+              Booking sends the request straight to WhatsApp. Prefer email?{" "}
+              <a href="mailto:visamotion365@gmail.com" className="text-ink underline underline-offset-2">
+                visamotion365@gmail.com
               </a>
               .
             </p>
@@ -327,7 +327,7 @@ export function PrivacyModal({ open, onClose }: { open: boolean; onClose: () => 
         </div>
         <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
           <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-soft">Updated June 2026</span>
-          <a href="mailto:hello@aboichuk.com" className="inline-flex items-center gap-1.5 text-[13px] text-ink-deep underline underline-offset-4">
+          <a href="mailto:visamotion365@gmail.com" className="inline-flex items-center gap-1.5 text-[13px] text-ink-deep underline underline-offset-4">
             Contact
             <ChevronDown size={12} className="-rotate-90" />
           </a>

@@ -11,6 +11,7 @@ import { Inquiry } from "./components/Inquiry";
 import { Footer } from "./components/Footer";
 import { BlogModal, BookingModal, PrivacyModal } from "./components/Overlays";
 import { useReveal } from "./components/ui";
+import { ScrollFX } from "./components/ScrollFX";
 
 const clients = ["VisaMOTion", "VisaHOBe", "First Fly CRM", "Axiom Visa", "NSpace", "Nspace Visa", "Luna Agent", "Visa Sentinel"];
 
@@ -63,6 +64,7 @@ export default function App() {
         Skip to main content
       </a>
 
+      <ScrollFX />
       <Nav onBook={openBooking} onBlog={openBlog} />
 
       <main id="main">

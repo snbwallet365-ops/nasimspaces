@@ -310,9 +310,7 @@ export function Inquiry({ onBook }: { onBook: () => void }) {
                         </div>
                         <p className="mt-3 text-center text-[11.5px] leading-relaxed text-muted">
                           By sending, you agree to the{" "}
-                          <a href="https://aboichuk.com/privacy/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 transition-colors hover:text-ink">
-                            privacy notice
-                          </a>
+                          <span className="text-ink">privacy notice</span>
                           .
                         </p>
                       </div>

@@ -35,13 +35,13 @@ export function FAQ() {
             </div>
 
             <div className="mt-5 flex flex-wrap gap-2">
-              <a href="mailto:hello@aboichuk.com" className="btn btn-soft btn-sm">
+              <a href="mailto:visamotion365@gmail.com" className="btn btn-soft btn-sm">
                 <Mail size={14} className="text-muted" />
                 Email me
               </a>
-              <a href="https://t.me/FilFri" target="_blank" rel="noopener noreferrer" className="btn btn-soft btn-sm">
+              <a href="https://wa.me/12039936052" target="_blank" rel="noopener noreferrer" className="btn btn-soft btn-sm">
                 <PaperPlane size={13} className="text-muted" />
-                Telegram
+                WhatsApp
               </a>
             </div>
 

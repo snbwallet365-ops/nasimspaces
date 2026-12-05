@@ -75,7 +75,7 @@ function GlobeCard() {
           50+ clients worldwide have shaped how I adapt, communicate, and work across cultures.
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          {["New York", "Amsterdam", "London", "Sydney", "Bangkok"].map((city) => (
+          {["Dhaka", "Dubai", "Singapore", "London", "New York"].map((city) => (
             <span key={city} className="font-mono text-[9.5px] uppercase tracking-[0.08em] text-white/35">
               {city}
             </span>
@@ -165,7 +165,7 @@ export function Ideas() {
               <p className="eyebrow">Off the screen</p>
               <h3 className="mt-2 text-[clamp(22px,2.2vw,28px)] font-normal tracking-[-0.02em] text-ink">The desk behind the work</h3>
             </div>
-            <p className="mono pb-1 text-[10px] uppercase tracking-[0.1em] text-soft">Bangkok · 2026</p>
+            <p className="mono pb-1 text-[10px] uppercase tracking-[0.1em] text-soft">Dhaka · 2026</p>
           </div>
 
           <div className="hide-scrollbar mt-6 flex items-end gap-3 overflow-x-auto pb-1 sm:justify-center sm:gap-5">

@@ -14,7 +14,7 @@ export function Footer({ onBook, onPrivacy, onBlog }: { onBook: () => void; onPr
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:gap-16">
           <div>
             <p className="eyebrow eyebrow--lamp !text-white/50">Available for work · Q3 2026</p>
-            <a href="mailto:hello@aboichuk.com" className="group mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href="mailto:visamotion365@gmail.com" className="group mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
               <span className="text-[clamp(34px,5.2vw,62px)] font-normal leading-none tracking-[-0.035em] text-white">Let's connect</span>
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/15 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:bg-white group-hover:text-night sm:h-13 sm:w-13">
                 <ArrowUpRight size={20} />
@@ -29,9 +29,9 @@ export function Footer({ onBook, onPrivacy, onBlog }: { onBook: () => void; onPr
                 <MeetIcon size={14} />
                 Book a call
               </button>
-              <a href="mailto:hello@aboichuk.com" className="btn btn-sm border border-white/15 px-4 text-white/80 transition-colors hover:bg-white/10 hover:text-white">
+              <a href="mailto:visamotion365@gmail.com" className="btn btn-sm border border-white/15 px-4 text-white/80 transition-colors hover:bg-white/10 hover:text-white">
                 <Mail size={14} />
-                hello@aboichuk.com
+                visamotion365@gmail.com
               </a>
             </div>
 
@@ -95,13 +95,13 @@ export function Footer({ onBook, onPrivacy, onBlog }: { onBook: () => void; onPr
                   </li>
                 ))}
                 <li>
-                  <a href="mailto:hello@aboichuk.com" className="transition-colors hover:text-white">
+                  <a href="mailto:visamotion365@gmail.com" className="transition-colors hover:text-white">
                     Email
                   </a>
                 </li>
                 <li>
-                  <a href="https://cal.com/andrii-boichuk/intro" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 transition-colors hover:text-white">
-                    Cal.com
+                  <a href="https://wa.me/12039936052" target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 transition-colors hover:text-white">
+                    WhatsApp
                     <ArrowUpRight size={10} className="text-white/25 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white/70" />
                   </a>
                 </li>

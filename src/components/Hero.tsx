@@ -1,4 +1,5 @@
 import { ArrowRight, Asterisk, MeetIcon, Sparkle } from "./ui";
+import { CountUp } from "./CountUp";
 
 const ribbonImages = [
   "/assets/ribbon/live-00.webp",
@@ -37,6 +38,11 @@ export function Hero({ onBook }: { onBook: () => void }) {
 
   return (
     <section id="top" className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden px-5 pb-28 pt-14 sm:px-8 sm:pt-16">
+      <div className="hero-fx" aria-hidden>
+        <span className="hero-orbit" />
+        <span className="hero-orbit hero-orbit--two" />
+        <span className="scan-line" />
+      </div>
       <div className="hero-grain pointer-events-none absolute inset-0 -z-10 opacity-70" aria-hidden />
       <div
         className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[120%] w-[92%] max-w-[1000px] -translate-x-1/2 -translate-y-1/2"
@@ -94,6 +100,13 @@ export function Hero({ onBook }: { onBook: () => void }) {
             /
           </span>
           <span className="mono">Dhaka · working worldwide</span>
+          <span className="text-line-strong" aria-hidden>
+            /
+          </span>
+          <span className="mono inline-flex items-center gap-1.5">
+            <span className="live-dot" />
+            10 live apps
+          </span>
         </p>
 
         <div className="mt-7 flex w-full flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
@@ -101,13 +114,29 @@ export function Hero({ onBook }: { onBook: () => void }) {
             <MeetIcon size={16} />
             Book a call
           </button>
-          <a href="#inquiry" className="btn btn-soft group w-full sm:w-auto">
-            Start a project
+          <a href="#work" className="btn btn-soft group w-full sm:w-auto">
+            Preview the apps
             <ArrowRight size={16} className="text-muted transition-transform duration-300 group-hover:translate-x-1" />
           </a>
         </div>
 
-        <p className="mt-6 font-mono text-[11.5px] uppercase tracking-[0.12em] text-soft">Shipping since 2019 · 10 live products</p>
+        <div className="mt-7 grid w-full max-w-[430px] grid-cols-3 gap-2" data-reveal>
+          {[
+            { value: 10, suffix: "", label: "live apps" },
+            { value: 180, suffix: "+", label: "destinations" },
+            { value: 2026, suffix: "", label: "latest build" },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-[16px] border border-line/70 bg-white/70 px-2 py-2.5 text-center shadow-[0_1px_2px_rgb(20_22_40_/_0.04)] backdrop-blur"
+            >
+              <p className="stat-num text-[19px] font-medium leading-none tracking-[-0.02em]">
+                <CountUp to={stat.value} suffix={stat.suffix} />
+              </p>
+              <p className="mono mt-1.5 text-[9px] uppercase tracking-[0.1em] text-soft">{stat.label}</p>
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-[92px] z-10 hidden justify-center sm:flex" aria-hidden>

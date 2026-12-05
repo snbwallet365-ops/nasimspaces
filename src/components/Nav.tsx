@@ -104,7 +104,7 @@ export function Nav({ onBook, onBlog }: { onBook: () => void; onBlog: () => void
                     </a>
                   ))}
                   <a
-                    href="mailto:hello@aboichuk.com"
+                    href="mailto:visamotion365@gmail.com"
                     aria-label="Email"
                     className="grid h-8 w-8 place-items-center rounded-[9px] bg-surface text-ink"
                   >

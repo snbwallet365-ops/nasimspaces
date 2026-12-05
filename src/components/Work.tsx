@@ -1,138 +1,63 @@
 import { useEffect, useRef, useState } from "react";
 import { works as worksData, type Work as WorkType } from "@/data";
-import { ArrowRight, ArrowUpRight, Check, Modal, Plus } from "./ui";
+import { ArrowUpRight, Plus } from "./ui";
+import { PreviewStage } from "./PreviewStage";
 
-function LiveFrame({ src, label, image, noFrame }: { src: string; label: string; image: string; noFrame?: boolean }) {
-  const boxRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.5);
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const [compact, setCompact] = useState(false);
+function TiltCard({ work, index, onOpen }: { work: WorkType; index: number; onOpen: () => void }) {
+  const ref = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    setCompact(window.innerWidth < 640);
-  }, []);
-
-  useEffect(() => {
-    const el = boxRef.current;
+  const move = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const el = ref.current;
     if (!el) return;
-    const resize = () => setScale(el.clientWidth / 1440);
-    resize();
-    const observer = new ResizeObserver(resize);
-    observer.observe(el);
-    const timer = window.setTimeout(() => setFailed((previous) => previous || !loaded), 6000);
-    return () => {
-      observer.disconnect();
-      window.clearTimeout(timer);
-    };
-  }, [loaded]);
+    const rect = el.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width;
+    const py = (event.clientY - rect.top) / rect.height;
+    el.style.setProperty("--mx", `${(px * 100).toFixed(2)}%`);
+    el.style.setProperty("--my", `${(py * 100).toFixed(2)}%`);
+    el.style.setProperty("--rx", `${((0.5 - py) * 3.4).toFixed(2)}deg`);
+    el.style.setProperty("--ry", `${((px - 0.5) * 4.6).toFixed(2)}deg`);
+  };
+
+  const reset = () => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
+    el.style.setProperty("--mx", "50%");
+    el.style.setProperty("--my", "50%");
+  };
 
   return (
-    <div ref={boxRef} className="relative aspect-[16/10] w-full overflow-hidden bg-surface">
-      <img src={image} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
-      {!compact && !noFrame && (
-        <iframe
-          src={src}
-          title={`${label} live preview`}
-          loading="lazy"
-          onLoad={() => setLoaded(true)}
-          className="absolute left-0 top-0 origin-top-left border-0 bg-white transition-opacity duration-500"
-          style={{ width: 1440, height: 900, transform: `scale(${scale})`, opacity: loaded && !failed ? 1 : 0 }}
-          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
-        />
-      )}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-black/35 to-transparent" aria-hidden />
-      <span className="absolute left-4 top-3.5 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.12em] text-ink-deep shadow-sm backdrop-blur">
-        <span className="lamp" />
-        Live preview
+    <button
+      ref={ref}
+      type="button"
+      onClick={onOpen}
+      onMouseMove={move}
+      onMouseLeave={reset}
+      className="work-card tilt-card group"
+      data-reveal
+      style={{ transitionDelay: `${Math.min(index, 6) * 45}ms` }}
+      aria-label={`Preview ${work.name} inside this page`}
+    >
+      <img src={work.image} alt={`${work.name} — ${work.tags.join(", ")}`} loading="lazy" decoding="async" />
+      <span className="tilt-shine" aria-hidden />
+      <span className="tilt-glow" aria-hidden />
+      <span className="work-go" aria-hidden>
+        <span className="live-dot" />
+        Preview in app
+        <ArrowUpRight size={13} />
       </span>
-      <a
-        href={src}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="absolute right-4 top-3.5 inline-flex items-center gap-1 rounded-full bg-[#16161a]/85 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.1em] text-white shadow-sm backdrop-blur transition-opacity hover:opacity-90"
-      >
-        Open live
-        <ArrowUpRight size={11} />
-      </a>
-      {(failed || compact || noFrame) && (
-        <span className="absolute left-4 top-12 rounded-full bg-white/90 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-soft shadow-sm backdrop-blur">
-          {failed || noFrame ? "Screenshot preview · open live for the app" : "Tap open live for the real app"}
+      <span className="work-cap">
+        <span className="work-name">{work.name}</span>
+        <span className="flex flex-wrap gap-1.5">
+          {work.tags.map((tag) => (
+            <span key={tag} className="glass-tag">
+              {tag}
+            </span>
+          ))}
         </span>
-      )}
-      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" aria-hidden />
-      <div className="absolute bottom-4 left-5 flex flex-wrap gap-1.5">
-        {label.split("·").map((tag) => (
-          <span key={tag} className="glass-tag">
-            {tag.trim()}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function ProjectDetail({ work, onClose, onStart }: { work: WorkType; onClose: () => void; onStart: () => void }) {
-  return (
-    <Modal open onClose={onClose} label={`${work.name} case study`} className="max-w-[860px]">
-      {work.external ? (
-        <LiveFrame src={work.external} label={work.tags.join(" · ")} image={work.image} noFrame={work.noFrame} />
-      ) : (
-        <div className="relative">
-          <img src={work.image} alt={`${work.name} — ${work.tags.join(", ")}`} className="aspect-[16/10] w-full object-cover" />
-          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/40 to-transparent" aria-hidden />
-          <div className="absolute bottom-4 left-5 flex flex-wrap gap-1.5">
-            {work.tags.map((tag) => (
-              <span key={tag} className="glass-tag">
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <div className="p-5 sm:p-8">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <h2 className="text-[clamp(28px,4vw,38px)] font-normal leading-none tracking-[-0.03em] text-ink-deep">{work.name}</h2>
-          <span className="mono pt-1 text-soft">{work.year}</span>
-        </div>
-        <p className="mt-2 text-[13.5px] text-muted">{work.role}</p>
-        <p className="mt-5 text-[16px] leading-relaxed text-ink">{work.summary}</p>
-
-        <div className="mt-6 rounded-[18px] bg-surface p-4 sm:p-5">
-          <p className="mono mb-3 text-[10.5px] uppercase tracking-[0.12em] text-soft">What changed</p>
-          <ul className="grid gap-2.5">
-            {work.highlights.map((highlight) => (
-              <li key={highlight} className="flex items-start gap-2.5 text-[14.5px] text-ink">
-                <span className="mt-0.5 grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full bg-white text-[#2b9c63] shadow-[inset_0_0_0_1px_var(--color-line)]">
-                  <Check size={11} />
-                </span>
-                {highlight}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center">
-          <button type="button" onClick={onStart} className="btn btn-dark group">
-            Start a similar project
-            <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
-          </button>
-          {work.external && (
-            <a href={work.external} target="_blank" rel="noopener noreferrer" className="btn btn-soft group">
-              {work.externalLabel ?? "Live app"}
-              <ArrowUpRight size={15} className="text-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-          )}
-          {work.repo && (
-            <a href={work.repo} target="_blank" rel="noopener noreferrer" className="btn btn-ghost group">
-              Source on GitHub
-              <ArrowUpRight size={15} className="text-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-          )}
-        </div>
-      </div>
-    </Modal>
+      </span>
+    </button>
   );
 }
 
@@ -146,36 +71,34 @@ export function Work() {
     window.setTimeout(() => document.getElementById("inquiry")?.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
   };
 
+  useEffect(() => {
+    const onGo = (event: Event) => {
+      const id = (event as CustomEvent<string>).detail;
+      const next = worksData.find((item) => item.id === id);
+      if (next) setActive(next);
+    };
+    window.addEventListener("preview:go", onGo);
+    return () => window.removeEventListener("preview:go", onGo);
+  }, []);
+
   return (
     <section id="work" className="relative pb-6 pt-2 sm:pt-6">
       <div className="wrap-wide">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3 px-1" data-reveal>
           <div>
-            <p className="eyebrow eyebrow--lamp">Case studies</p>
-            <h2 className="mt-2 text-[clamp(24px,2.4vw,32px)] font-normal tracking-[-0.02em] text-ink">Live products</h2>
+            <p className="eyebrow eyebrow--lamp">Live products</p>
+            <h2 className="mt-2 text-[clamp(24px,2.4vw,32px)] font-normal tracking-[-0.02em] text-ink">
+              Ten apps, running <span className="text-shimmer">right now</span>
+            </h2>
           </div>
-          <p className="mono text-[11px] uppercase tracking-[0.08em] text-soft">2018 — 2026 · 8 selected projects</p>
+          <p className="mono text-[11px] uppercase tracking-[0.08em] text-soft">
+            2019 — 2026 · {worksData.length} live products
+          </p>
         </div>
 
         <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
-          {visible.map((work) => (
-            <button key={work.id} type="button" onClick={() => setActive(work)} className="work-card group" aria-label={`${work.name} case study`}>
-              <img src={work.image} alt={`${work.name} — ${work.tags.join(", ")}`} loading="lazy" decoding="async" />
-              <span className="work-go" aria-hidden>
-                {work.external ? "Live preview" : "Case study"}
-                <ArrowUpRight size={13} />
-              </span>
-              <span className="work-cap">
-                <span className="work-name">{work.name}</span>
-                <span className="flex flex-wrap gap-1.5">
-                  {work.tags.map((tag) => (
-                    <span key={tag} className="glass-tag">
-                      {tag}
-                    </span>
-                  ))}
-                </span>
-              </span>
-            </button>
+          {visible.map((work, index) => (
+            <TiltCard key={work.id} work={work} index={index} onOpen={() => setActive(work)} />
           ))}
         </div>
 
@@ -187,7 +110,9 @@ export function Work() {
                 <Plus size={16} className="text-muted" />
                 Show all {worksData.length} projects
               </button>
-              <p className="mono text-[10.5px] uppercase tracking-[0.1em] text-soft">Every card opens the real app, running now</p>
+              <p className="mono text-[10.5px] uppercase tracking-[0.1em] text-soft">
+                Every card boots the real app inside this page
+              </p>
             </div>
           </div>
         )}
@@ -200,7 +125,7 @@ export function Work() {
         )}
       </div>
 
-      {active && <ProjectDetail work={active} onClose={() => setActive(null)} onStart={startProject} />}
+      {active && <PreviewStage work={active} onClose={() => setActive(null)} onStart={startProject} />}
     </section>
   );
 }

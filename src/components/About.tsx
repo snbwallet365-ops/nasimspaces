@@ -5,17 +5,19 @@ export function About() {
   return (
     <section id="about" className="section-tight">
       <div className="wrap">
-        <div className="grid gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-14">
           <div className="flex flex-col gap-8 lg:sticky lg:top-10 lg:self-start" data-reveal>
-            <div>
-              <p className="eyebrow">About</p>
-              <p className="mt-4 max-w-[190px] font-mono text-[11px] uppercase leading-relaxed tracking-[0.1em] text-soft">
-                Developer building visa-tech products from Dhaka, Bangladesh
-              </p>
+            <div className="profile-card">
+              <img src="/assets/portrait.webp" alt="Shariyar Nasim at the beach in an orange tee and life vest" width={720} height={900} loading="lazy" decoding="async" />
+              <div className="profile-card-cap">
+                <p className="text-[17px] leading-tight text-white">Shariyar Nasim</p>
+                <p className="mono mt-1 text-[10px] uppercase tracking-[0.12em] text-white/70">Founder · Developer · Dhaka</p>
+              </div>
+              <span className="profile-card-live"><span className="live-dot" />Available</span>
             </div>
 
             <ul className="hidden gap-2.5 text-[13.5px] text-muted lg:grid">
-              {["Founder of VisaMOTion", "10 live products · 100+ repos on GitHub", "Web apps, AI agents and native iOS"].map((item) => (
+              {["Founder of VisaMOTion", "10 live products", "Web apps, AI agents, native iOS"].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-line-strong" />
                   {item}
@@ -46,13 +48,13 @@ export function About() {
           <div data-reveal style={{ transitionDelay: "90ms" }}>
             <div className="max-w-[720px] text-[clamp(23px,2.7vw,34px)] leading-[1.34] tracking-[-0.02em] text-ink">
               <p>
-                I'm Shariyar Nasim, a developer from Dhaka. I build what a visa agency actually runs on:
-                <span className="marker"> agency CRMs</span>, eVisa platforms and native iOS apps.
+                I'm Shariyar Nasim, a <span className="marker">founder and developer</span> from Savar, Dhaka. I lead
+                Click Marketing, Easy Online Care and GangDom, and I build visa-tech software at VisaMOTion.
               </p>
               <p className="mt-4">
-                Ten products are live right now, each on a real database, real logins and real client data. I own the whole
-                build: schema, screens, integrations, deployment and the
-                <span className="marker marker--pink"> domain</span>.
+                I started in 2016 as a web designer on Fiverr, grew into design and illustration for clients abroad, and
+                report for a national daily. Today ten of my products run
+                <span className="marker marker--pink"> live</span>.
               </p>
             </div>
 

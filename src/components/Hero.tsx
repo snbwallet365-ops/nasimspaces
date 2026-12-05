@@ -58,11 +58,12 @@ export function Hero({ onBook }: { onBook: () => void }) {
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-[820px] flex-col items-center text-center">
-        <div className="relative">
-          <span className="block h-[92px] w-[92px] overflow-hidden rounded-full bg-surface shadow-[0_1px_2px_rgb(20_22_40_/_0.08),0_12px_30px_-12px_rgb(20_22_40_/_0.3)] ring-4 ring-white sm:h-[104px] sm:w-[104px]">
-            <img src="/assets/avatar.webp" alt="Shariyar Nasim, portrait" width={104} height={104} className="h-full w-full object-cover" />
+        <div className="profile-orb relative">
+          <span className="profile-ring" aria-hidden />
+          <span className="relative block h-[116px] w-[116px] overflow-hidden rounded-full bg-surface shadow-[0_1px_2px_rgb(20_22_40_/_0.08),0_18px_40px_-14px_rgb(20_22_40_/_0.38)] ring-4 ring-white sm:h-[136px] sm:w-[136px]">
+            <img src="/assets/avatar.webp" alt="Shariyar Nasim, portrait" width={136} height={136} fetchPriority="high" className="h-full w-full object-cover" />
           </span>
-          <span className="absolute bottom-1 right-1 h-4 w-4 rounded-full border-[2.5px] border-white bg-lamp shadow-[0_0_0_4px_rgb(34_197_94_/_0.16)]" aria-hidden />
+          <span className="absolute bottom-2 right-2 z-10 h-4 w-4 rounded-full border-[2.5px] border-white bg-lamp shadow-[0_0_0_4px_rgb(34_197_94_/_0.16)]" aria-hidden />
         </div>
 
         <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[16px] text-ink sm:mt-5">

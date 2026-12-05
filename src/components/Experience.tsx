@@ -4,17 +4,18 @@ import { cn } from "@/utils/cn";
 import { ArrowRight, ArrowUpRight, Check, MeetIcon } from "./ui";
 
 const monograms: Record<string, { text: string; bg: string; fg: string }> = {
-  base8: { text: "B8", bg: "#16161a", fg: "#ffffff" },
-  simply: { text: "S", bg: "#e8eaf0", fg: "#2a2a31" },
-  sensay: { text: "Se", bg: "#6c5ce7", fg: "#ffffff" },
-  mechanism: { text: "M", bg: "#0f2537", fg: "#7fe3d0" },
-  splashup: { text: "Sp", bg: "#dcecf8", fg: "#1b5c8b" },
+  click: { text: "CM", bg: "#ee3a12", fg: "#ffffff" },
+  eoc: { text: "E", bg: "#e8452c", fg: "#ffffff" },
+  gangdom: { text: "GD", bg: "#f0480f", fg: "#ffffff" },
+  reporter: { text: "স", bg: "#c9d0ea", fg: "#2a2f55" },
+  freelancer: { text: "F", bg: "#0b0b0f", fg: "#5ec8ff" },
+  fiverr: { text: "fi", bg: "#0d5b2a", fg: "#ffffff" },
 };
 
 export function Experience({ onBook }: { onBook: () => void }) {
   const [active, setActive] = useState(0);
   const current = experience[active];
-  const brand = monograms[current.id] ?? monograms.base8;
+  const brand = monograms[current.id] ?? monograms.click;
 
   return (
     <section id="experience" className="section-tight">
@@ -23,17 +24,17 @@ export function Experience({ onBook }: { onBook: () => void }) {
           <div>
             <p className="eyebrow">Experience</p>
             <h2 className="h-section mt-3 max-w-[20ch]">
-              Experience, in practice. <span className="text-soft">Where every step of my process was proven.</span>
+              Real work. <span className="text-soft">Since 2016.</span>
             </h2>
           </div>
-          <p className="mono pb-1 text-[10.5px] uppercase tracking-[0.1em] text-soft">5 teams · 2018 — 2026</p>
+          <p className="mono pb-1 text-[10.5px] uppercase tracking-[0.1em] text-soft">6 roles · 2016 — now</p>
         </div>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-8" data-reveal>
           <div className="self-start rounded-[24px] bg-surface p-2 sm:p-3 lg:sticky lg:top-6">
             <ul className="border-t border-line">
               {experience.map((item, index) => {
-                const itemBrand = monograms[item.id] ?? monograms.base8;
+                const itemBrand = monograms[item.id] ?? monograms.click;
                 const isActive = index === active;
                 return (
                   <li key={item.id} className="border-b border-line last:border-b-0">
@@ -93,7 +94,7 @@ export function Experience({ onBook }: { onBook: () => void }) {
             </div>
 
             <div className="p-5 sm:p-7">
-              <p className="mono mb-3 text-[10px] uppercase tracking-[0.12em] text-soft">What I did</p>
+              <p className="mono mb-3 text-[10px] uppercase tracking-[0.12em] text-soft">About the role</p>
               <ul className="grid gap-2.5">
                 {current.bullets.map((bullet) => (
                   <li key={bullet} className="flex items-start gap-2.5 text-[14px] leading-relaxed text-ink">

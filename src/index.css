@@ -1800,3 +1800,71 @@ button {
 @keyframes kid-in {
   to { opacity: 1; transform: none; }
 }
+
+/* ---------- profile ---------- */
+.profile-orb { display: inline-grid; place-items: center; }
+
+.profile-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 999px;
+  background: conic-gradient(from 0deg, #16cafd, #6c5ce7, #ff2e93, #ffe600, #16cafd);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation: orbit-spin 8s linear infinite;
+  opacity: 0.9;
+}
+
+.profile-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  aspect-ratio: 4 / 5;
+  background: var(--color-surface-strong);
+  box-shadow: 0 2px 6px rgb(20 22 40 / 0.08), 0 30px 60px -30px rgb(20 22 40 / 0.45);
+  transform: perspective(900px) rotateY(-3deg);
+  transition: transform 0.6s var(--ease);
+}
+
+.profile-card:hover { transform: perspective(900px) rotateY(0deg) translateY(-3px); }
+
+.profile-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.profile-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 42%;
+  background: linear-gradient(to top, rgb(8 8 14 / 0.7), transparent);
+}
+
+.profile-card-cap { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 16px; }
+
+.profile-card-live {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.82);
+  backdrop-filter: blur(12px);
+  font-size: 12px;
+  color: #101013;
+}
+
+@media (max-width: 1023px) {
+  .profile-card { max-width: 320px; aspect-ratio: 1 / 1; }
+  .profile-card img { object-position: center 14%; }
+}

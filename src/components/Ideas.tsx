@@ -146,7 +146,7 @@ export function Ideas() {
                   <Sparkle size={12} />
                 </span>
                 <p className="flex-1 text-[13px] leading-snug text-muted">{service.outcome}</p>
-                <a href="#inquiry" className="group inline-flex items-center gap-1 text-[13px] font-medium text-ink-deep">
+                <a href="#inquiry" aria-label={`Start a ${service.label} project`} className="group inline-flex items-center gap-1 text-[13px] font-medium text-ink-deep">
                   Start
                   <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" />
                 </a>

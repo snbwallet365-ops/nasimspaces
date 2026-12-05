@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { experience, skills, tools } from "@/data";
+import { experience, skills } from "@/data";
 import { cn } from "@/utils/cn";
 import { ArrowRight, ArrowUpRight, Check, MeetIcon } from "./ui";
 
@@ -130,7 +130,7 @@ export function Experience({ onBook }: { onBook: () => void }) {
           </div>
         </div>
 
-        <div className="mt-3 grid gap-2 rounded-[26px] bg-surface p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-10" data-reveal>
+        <div className="mt-3 grid gap-2 rounded-[26px] bg-surface p-5 sm:p-7" data-reveal>
           <div>
             <p className="mono mb-3 text-[10px] uppercase tracking-[0.14em] text-soft">Skills and tools I work with</p>
             <div className="flex flex-wrap gap-1.5">
@@ -142,19 +142,6 @@ export function Experience({ onBook }: { onBook: () => void }) {
               ))}
             </div>
           </div>
-          <div className="lg:border-l lg:border-line lg:pl-10">
-            <p className="mono mb-3 mt-5 text-[10px] uppercase tracking-[0.14em] text-soft lg:mt-0">Daily tools</p>
-            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-              {tools.map((tool) => (
-                <span key={tool.name} className="flex items-center gap-2 rounded-[10px] bg-white px-2.5 py-2 text-[13px] text-ink shadow-[inset_0_0_0_1px_var(--color-line)]">
-                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-[5px] text-[9px] font-semibold text-white" style={{ background: tool.color }}>
-                    {tool.name.slice(0, 1)}
-                  </span>
-                  <span className="truncate">{tool.name}</span>
-                </span>
-              ))}
-            </div>
-          </div>
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[24px] bg-button p-5 text-white sm:p-6" data-reveal>
@@ -162,7 +149,7 @@ export function Experience({ onBook }: { onBook: () => void }) {
             <img src="/assets/avatar.webp" alt="" className="h-11 w-11 rounded-full object-cover ring-2 ring-white/20" />
             <div>
               <p className="text-[15px] leading-tight">Want the full story?</p>
-              <p className="mt-1 text-[13px] text-white/50">I'll walk you through any project on a 30-minute call.</p>
+              <p className="mt-1 text-[13px] text-white/50">Any project, 30 minutes.</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-2">

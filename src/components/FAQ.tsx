@@ -1,14 +1,8 @@
 import { useState } from "react";
 import { faqs } from "@/data";
 import { cn } from "@/utils/cn";
-import { ArrowUpRight, Mail, PaperPlane, Plus } from "./ui";
+import { Mail, PaperPlane, Plus } from "./ui";
 
-const askLinks = [
-  { label: "ChatGPT", href: "https://chatgpt.com/?q=Tell%20me%20about%20Shariyar%20Nasim%2C%20a%20developer%20building%20visa-tech%20products%2C%20based%20on%20this%20portfolio" },
-  { label: "Claude", href: "https://claude.ai/new?q=Tell%20me%20about%20Shariyar%20Nasim%2C%20a%20developer%20building%20visa-tech%20products%2C%20based%20on%20this%20portfolio" },
-  { label: "Perplexity", href: "https://www.perplexity.ai/search?q=Tell%20me%20about%20Shariyar%20Nasim%2C%20a%20developer%20building%20visa-tech%20products%2C%20based%20on%20this%20portfolio" },
-  { label: "Grok", href: "https://grok.com/?q=Tell%20me%20about%20Shariyar%20Nasim%2C%20a%20developer%20building%20visa-tech%20products%2C%20based%20on%20this%20portfolio" },
-];
 
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
@@ -45,18 +39,7 @@ export function FAQ() {
               </a>
             </div>
 
-            <div className="mt-7 border-t border-line pt-5">
-              <p className="mono text-[10px] uppercase tracking-[0.12em] text-soft">Still curious? Ask AI about my work</p>
-              <div className="mt-2.5 flex flex-wrap gap-1.5">
-                {askLinks.map((link) => (
-                  <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="chip group">
-                    {link.label}
-                    <ArrowUpRight size={11} className="text-soft transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
+                      </div>
 
           <div className="border-t border-line" data-reveal style={{ transitionDelay: "80ms" }}>
             {faqs.map((faq, index) => {

@@ -21,7 +21,7 @@ export function Footer({ onBook, onPrivacy, onBlog }: { onBook: () => void; onPr
               </span>
             </a>
             <p className="mt-4 max-w-[46ch] text-[14.5px] leading-relaxed text-white/50">
-              Tell me what you're building and what needs to change. I'll reply with honest thoughts, a rough scope and a fixed price — usually within a day.
+              Tell me what you're building. You'll get honest thoughts, a scope and a fixed price within a day.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-2">

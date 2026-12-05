@@ -44,20 +44,15 @@ export function About() {
           </div>
 
           <div data-reveal style={{ transitionDelay: "90ms" }}>
-            <div className="max-w-[800px] text-[clamp(23px,2.7vw,34px)] leading-[1.36] tracking-[-0.02em] text-ink">
+            <div className="max-w-[720px] text-[clamp(23px,2.7vw,34px)] leading-[1.34] tracking-[-0.02em] text-ink">
               <p>
-                I'm Shariyar Nasim, a developer from Dhaka. I build the software a visa agency actually runs on:
-                <span className="marker"> agency CRMs</span>, eVisa platforms, AI visa assistants and native iOS apps.
+                I'm Shariyar Nasim, a developer from Dhaka. I build what a visa agency actually runs on:
+                <span className="marker"> agency CRMs</span>, eVisa platforms and native iOS apps.
               </p>
               <p className="mt-4">
-                Ten of those products are live right now, from First Fly CRM with its two staff portals to Axiom Visa covering
-                <span className="marker marker--blue"> 180 destinations</span>, and the VisaHOBe workspace the team opens every morning.
-                Each one runs on a real database, real logins and real client data, not a demo.
-              </p>
-              <p className="mt-4">
-                I work end to end: schema, screens, integrations, deployment and the domain. That means passport OCR that fills a client form,
-                a WhatsApp Business inbox inside the CRM, and a build you can open on your phone from the
-                <span className="marker marker--pink"> first week</span>.
+                Ten products are live right now, each on a real database, real logins and real client data. I own the whole
+                build: schema, screens, integrations, deployment and the
+                <span className="marker marker--pink"> domain</span>.
               </p>
             </div>
 

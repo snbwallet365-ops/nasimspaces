@@ -43,7 +43,7 @@ export const profile = {
   email: "visamotion365@gmail.com",
   github: "https://github.com/snbwallet365-ops",
   whatsapp: "https://wa.me/12039936052",
-  tagline: "I build visa-tech products: agency CRMs, eVisa platforms, AI visa assistants and native iOS apps.",
+  tagline: "Visa-tech products: agency CRMs, eVisa platforms, AI assistants and native iOS apps.",
 };
 
 export const socials = [
@@ -271,40 +271,40 @@ export const steps = [
     n: "01",
     title: "Scope & route",
     short: "What the agency actually needs, and which routes it sells.",
-    body: "We start with the real work: which countries you process, which documents each route needs, who touches a case and where it stalls today. That becomes a written scope with screens, data and the order they get built.",
-    bullets: ["Country and visa-type list", "Document checklist per route", "Written scope and build order"],
+    body: "Which countries you process, what each route needs and where cases stall today. That becomes a written scope.",
+    bullets: ["Country and visa-type list", "Written scope and build order"],
     accent: "#ffe600",
   },
   {
     n: "02",
     title: "Blueprint",
     short: "Screens, roles and data modelled before any code.",
-    body: "Portals, roles and permissions are decided up front, then the data model: clients, cases, documents, applications, employers and payments. Getting this right first is why the app stays usable when the agency grows.",
-    bullets: ["Portal and role map", "Database schema", "Screen-by-screen plan"],
+    body: "Portals, roles and permissions first, then the data model: clients, cases, documents, applications, payments.",
+    bullets: ["Portal and role map", "Database schema"],
     accent: "#16cafd",
   },
   {
     n: "03",
     title: "Build in the open",
     short: "A working build you can open on your phone from week one.",
-    body: "Real screens against a real database, deployed to a live URL as it grows. You test on your own phone, I fix the same day, and nothing waits for a handoff document.",
-    bullets: ["Live URL from week one", "Phone, iPad and desktop layouts", "Same-day fixes"],
+    body: "Real screens on a real database, live from week one. You test on your phone, I fix the same day.",
+    bullets: ["Live URL from week one", "Phone, iPad and desktop"],
     accent: "#ff2e93",
   },
   {
     n: "04",
     title: "Real integrations",
     short: "Passport OCR, WhatsApp, payments and email, wired to the app.",
-    body: "The parts that make it an app rather than a mockup: passport reading for autofill, the agency WhatsApp Business inbox, payment links for visa fees, and status emails that go out on their own.",
-    bullets: ["Passport MRZ OCR", "WhatsApp Business inbox", "Payments and status emails"],
+    body: "The parts that make it a real app: passport OCR, the WhatsApp Business inbox, payments and status emails.",
+    bullets: ["Passport MRZ OCR", "WhatsApp Business inbox"],
     accent: "#34d1a4",
   },
   {
     n: "05",
     title: "Launch & keep building",
     short: "Live, backed up, and improved on a schedule.",
-    body: "The app goes live on your own domain with the repo in your GitHub. After launch we keep a short list of what to improve next, and each item ships the same way: built, tested on a real device, deployed.",
-    bullets: ["Custom domain and repo", "Database backups", "A running improvement list"],
+    body: "Live on your own domain, repo in your GitHub, backed up. Then a short list of what ships next.",
+    bullets: ["Custom domain and repo", "Database backups"],
     accent: "#0a7aff",
   },
 ];
@@ -318,10 +318,8 @@ export const services = [
       "Super Admin and country agent portals",
       "Client pipeline with real stages",
       "Per-country document checklists",
-      "Passport OCR autofill",
-      "Reports the owner actually reads",
     ],
-    outcome: "Your whole agency in one app, with permissions enforced on the server.",
+    outcome: "Your whole agency in one app.",
   },
   {
     id: "evisa",
@@ -330,11 +328,9 @@ export const services = [
     items: [
       "Destination and visa-type database",
       "Fees and processing times per route",
-      "Application collection and dossier tray",
-      "Track by reference number",
-      "BDT, USD and card pricing",
+      "Application collection and tracking",
     ],
-    outcome: "A public site that takes applications instead of only describing them.",
+    outcome: "A storefront that takes applications.",
   },
   {
     id: "ai-assistant",
@@ -342,12 +338,10 @@ export const services = [
     blurb: "An assistant that answers visa questions from your own knowledge base, not the open web.",
     items: [
       "Answers grounded in agency documents",
-      "Multi-agent handoffs for complex cases",
       "Document checks before submission",
       "Escalation to a human officer",
-      "Chat history kept on the device",
     ],
-    outcome: "Fewer repeated questions, faster first reply, the same answers every time.",
+    outcome: "Fewer repeated questions, faster replies.",
   },
   {
     id: "whatsapp",
@@ -357,10 +351,8 @@ export const services = [
       "Meta Cloud API connection",
       "Inbound messages in the CRM inbox",
       "Status updates sent automatically",
-      "Agent reply access the admin controls",
-      "Separate from any personal number",
     ],
-    outcome: "Client conversations in the same place as the case they belong to.",
+    outcome: "Client chats next to the case.",
   },
   {
     id: "ios",
@@ -370,10 +362,8 @@ export const services = [
       "SwiftUI and SwiftData, iOS 17+",
       "Same data as the web app",
       "Push notifications for case changes",
-      "Offline-first document capture",
-      "TestFlight build for your team",
     ],
-    outcome: "Your staff app on the App Store, with the same backend.",
+    outcome: "Your staff app on the App Store.",
   },
 ];
 
@@ -396,10 +386,8 @@ export const experience: Experience[] = [
     logo: "/assets/logo.svg",
     logoBg: "#0a7aff",
     bullets: [
-      "Built and run the product side of a visa agency: CRM, eVisa storefront and AI assistants used daily by staff.",
-      "Shipped First Fly CRM with two portals, server-enforced country scoping and passport OCR autofill.",
-      "Launched Axiom Visa, an eVisa platform covering 180 destinations with live application tracking.",
-      "Own deployment end to end: GitHub, Vercel, Postgres, custom domains and WhatsApp Business.",
+      "Built and run the product side of a visa agency: CRM, eVisa storefront and AI assistants used daily.",
+      "Shipped First Fly CRM and Axiom Visa, 180 destinations with live tracking.",
     ],
     chips: ["Product engineering", "Next.js", "Postgres", "WhatsApp API"],
     shots: ["/assets/work/first-fly-crm.webp", "/assets/work/axiom-visa.webp"],
@@ -413,10 +401,8 @@ export const experience: Experience[] = [
     logo: "/assets/logo.svg",
     logoBg: "#101013",
     bullets: [
-      "Designed the VisaHOBe OS agent workspace: chat, inbox, case board, workflows and skills in one shell.",
-      "Built VisaHOBe AI, a visa assistant grounded in the agency knowledge base with deep research mode.",
-      "Shipped a four-agent team (Visa Scout, Doc Doctor, Track Master, Payment Pal) as an installable PWA.",
-      "Connected the WhatsApp desk so client replies land in the same workspace as the case.",
+      "Designed the VisaHOBe OS workspace: chat, inbox, case board and workflows in one shell.",
+      "Shipped VisaHOBe AI and a four-agent team as an installable PWA.",
     ],
     chips: ["AI agents", "Workspace UX", "Knowledge base", "PWA"],
     shots: ["/assets/work/visahobe-os.webp", "/assets/work/visahobe-agents.webp"],
@@ -430,10 +416,8 @@ export const experience: Experience[] = [
     logo: "/assets/logo.svg",
     logoBg: "#16161a",
     bullets: [
-      "Built N Space, an AI agent studio with a liquid-glass surface system and sidebar workspace.",
-      "Shipped NSpace Agency, an AI digital asset platform with natural-language asset search.",
-      "Built Luna Agent, switching between single-agent and multi-agent workflows in one thread.",
-      "Kept every product on the same stack so fixes and features carry across.",
+      "Built N Space, an AI agent studio with a liquid-glass surface system.",
+      "Shipped NSpace Agency with natural-language asset search, and Luna Agent.",
     ],
     chips: ["Liquid glass", "Agent studio", "DAM", "Design systems"],
     shots: ["/assets/work/nspace-studio.webp", "/assets/work/nspace-agency.webp"],
@@ -447,10 +431,8 @@ export const experience: Experience[] = [
     logo: "/assets/logo.svg",
     logoBg: "#34d1a4",
     bullets: [
-      "Digitised the agency's daily operations: intake, document collection, submission and settlement.",
-      "Introduced country desks so each agent owns one market and sees only that desk.",
-      "Added a browser agent that watches visa portals for status changes instead of manual refreshes.",
-      "Moved client updates from scattered chats into one feed bound to the client record.",
+      "Digitised daily operations: intake, documents, submission and settlement.",
+      "Country desks per agent, plus a browser agent that watches visa portals.",
     ],
     chips: ["Operations", "Country desks", "Automation", "Client updates"],
     shots: ["/assets/work/nspace-visa.webp", "/assets/work/visa-sentinel.webp"],
@@ -461,11 +443,9 @@ export const skills = [
   "Product engineering",
   "Full-stack web apps",
   "AI agent workflows",
-  "Visa & immigration systems",
+  "Visa systems",
   "Passport OCR",
-  "WhatsApp Business API",
   "Native iOS (SwiftUI)",
-  "Design systems",
 ];
 
 export const tools = [
@@ -480,23 +460,19 @@ export const tools = [
 export const faqs = [
   {
     q: "What do you build?",
-    a: "Visa-tech products: agency CRMs with staff portals, eVisa storefronts, AI visa assistants, WhatsApp Business inboxes and native iOS apps. Ten of them are live and clickable on this page, each with a real database behind it.",
+    a: "Visa-tech products: agency CRMs, eVisa storefronts, AI assistants and native iOS apps. Ten are live and clickable here.",
   },
   {
-    q: "Can I open the apps from here?",
-    a: "Yes. Every project card opens a live preview inside this page, and the same panel has a direct link to the production URL. Nothing here is a screenshot of a mockup.",
+    q: "Can I open the apps here?",
+    a: "Yes. Every card opens the real app inside this page, running live.",
   },
   {
-    q: "Do you work with visa agencies only?",
-    a: "Mostly, because that is what I know best: intake, documents, submissions, status and settlement. The same systems work for any agency that runs on cases, documents and client updates.",
+    q: "Do you only work with visa agencies?",
+    a: "Mostly. The same systems fit any business that runs on cases, documents and client updates.",
   },
   {
     q: "How do we start?",
-    a: "Send the brief in four quick steps below, or message me on WhatsApp. You get a written scope with screens, data model and build order before any invoice.",
-  },
-  {
-    q: "Where are you based, and how fast do you reply?",
-    a: "Dhaka, Bangladesh (UTC+6). I reply within 24 hours, usually much sooner on WhatsApp. Builds are deployed to a live URL from the first week, so you always see real progress.",
+    a: "Send the brief below or message me on WhatsApp. You get a written scope before any invoice.",
   },
 ];
 

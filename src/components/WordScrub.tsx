@@ -54,9 +54,10 @@ export function WordScrub({ parts, className }: { parts: Part[]; className?: str
   return (
     <p ref={ref} className={className}>
       {words.map((item, index) => (
-        <span key={index} data-w className={`scrub-word${item.mark ? ` scrub-word--${item.mark}` : ""}`}>
-          {item.word}
-          {"\u00A0"}
+        <span key={index}>
+          <span data-w className={`scrub-word${item.mark ? ` scrub-word--${item.mark}` : ""}`}>
+            {item.word}
+          </span>{" "}
         </span>
       ))}
     </p>

@@ -6,8 +6,8 @@ export function About() {
   return (
     <section id="about" className="section-tight">
       <div className="wrap">
-        <div className="grid gap-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-14">
-          <div className="flex flex-col gap-8 lg:sticky lg:top-10 lg:self-start" data-reveal>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-14">
+          <div className="flex min-w-0 flex-col gap-8 lg:sticky lg:top-10 lg:self-start" data-reveal>
             <div className="profile-card">
               <img src="/assets/portrait.webp" alt="Shariyar Nasim at the beach in an orange tee and life vest" width={720} height={900} loading="lazy" decoding="async" />
               <div className="profile-card-cap">

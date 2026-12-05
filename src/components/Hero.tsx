@@ -1,18 +1,18 @@
 import { ArrowRight, Asterisk, MeetIcon, Sparkle } from "./ui";
 
 const ribbonImages = [
-  "/assets/ribbon/card2-00.webp",
-  "/assets/ribbon/eg-13.webp",
-  "/assets/ribbon/eg-27.webp",
-  "/assets/ribbon/eg-38.webp",
-  "/assets/ribbon/eg-11.webp",
-  "/assets/ribbon/eg-06.webp",
-  "/assets/ribbon/eg-42.webp",
-  "/assets/ribbon/card2-03.webp",
-  "/assets/ribbon/eg-00.webp",
-  "/assets/ribbon/eg-31.webp",
-  "/assets/ribbon/eg-40.webp",
-  "/assets/ribbon/eg-23.webp",
+  "/assets/ribbon/live-00.webp",
+  "/assets/ribbon/live-01.webp",
+  "/assets/ribbon/live-02.webp",
+  "/assets/ribbon/live-03.webp",
+  "/assets/ribbon/live-04.webp",
+  "/assets/ribbon/live-05.webp",
+  "/assets/ribbon/live-06.webp",
+  "/assets/ribbon/live-07.webp",
+  "/assets/ribbon/live-08.webp",
+  "/assets/ribbon/live-09.webp",
+  "/assets/ribbon/live-01.webp",
+  "/assets/ribbon/live-06.webp",
 ];
 
 function Ribbon({ images, down, offset = 0 }: { images: string[]; down?: boolean; offset?: number }) {

@@ -45,7 +45,7 @@ function GlobeCard() {
 
           <div className="pointer-events-none absolute -left-10 top-2 hidden items-center gap-1.5 sm:flex float-slow" aria-hidden>
             <span className="globe-chip">
-              <img src="/assets/ribbon/eg-00.webp" alt="" />
+              <img src="/assets/ribbon/live-02.webp" alt="" />
             </span>
             <span className="rounded-full border border-white/15 bg-white/10 px-2 py-1 font-mono text-[8.5px] uppercase tracking-[0.08em] text-white/70 backdrop-blur">
               Web3
@@ -56,12 +56,12 @@ function GlobeCard() {
               AI
             </span>
             <span className="globe-chip">
-              <img src="/assets/ribbon/eg-27.webp" alt="" />
+              <img src="/assets/ribbon/live-05.webp" alt="" />
             </span>
           </div>
           <div className="pointer-events-none absolute -bottom-3 left-4 hidden items-center gap-1.5 sm:flex float-slow" style={{ animationDelay: "2.1s" }} aria-hidden>
             <span className="globe-chip">
-              <img src="/assets/ribbon/eg-38.webp" alt="" />
+              <img src="/assets/ribbon/live-08.webp" alt="" />
             </span>
             <span className="rounded-full border border-white/15 bg-white/10 px-2 py-1 font-mono text-[8.5px] uppercase tracking-[0.08em] text-white/70 backdrop-blur">
               SaaS

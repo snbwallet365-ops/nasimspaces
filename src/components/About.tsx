@@ -1,5 +1,6 @@
 import { socials } from "@/data";
 import { ArrowUpRight, Mail, SocialTile } from "./ui";
+import { WordScrub } from "./WordScrub";
 
 export function About() {
   return (
@@ -46,16 +47,21 @@ export function About() {
           </div>
 
           <div data-reveal style={{ transitionDelay: "90ms" }}>
-            <div className="max-w-[720px] text-[clamp(23px,2.7vw,34px)] leading-[1.34] tracking-[-0.02em] text-ink">
-              <p>
-                I'm Shariyar Nasim, a <span className="marker">founder and developer</span> from Savar, Dhaka. I lead
-                Click Marketing, Easy Online Care and GangDom, and I build visa-tech software at VisaMOTion.
-              </p>
-              <p className="mt-4">
-                I started in 2016 as a web designer on Fiverr, grew into design and illustration for clients abroad, and
-                report for a national daily. Today ten of my products run
-                <span className="marker marker--pink"> live</span>.
-              </p>
+            <div className="max-w-[720px] text-[clamp(23px,2.7vw,34px)] leading-[1.34] tracking-[-0.02em]">
+              <WordScrub
+                parts={[
+                  { text: "I'm Shariyar Nasim, a" },
+                  { text: "founder and developer", mark: "blue" },
+                  { text: "from Savar, Dhaka. I lead Click Marketing, Easy Online Care and GangDom, and I build visa-tech software at VisaMOTion." },
+                ]}
+              />
+              <WordScrub
+                className="mt-4"
+                parts={[
+                  { text: "I started in 2016 as a web designer on Fiverr, grew into design and illustration for clients abroad, and report for a national daily. Today ten of my products run" },
+                  { text: "live.", mark: "pink" },
+                ]}
+              />
             </div>
 
             <div className="mt-9 flex flex-wrap items-center gap-3 sm:gap-5">

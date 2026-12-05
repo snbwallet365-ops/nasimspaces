@@ -9,12 +9,34 @@ const links = [
   { label: "Blog", modal: true },
 ];
 
+const sectionIds = ["work", "process"];
+
 export function Nav({ onBook, onBlog }: { onBook: () => void; onBlog: () => void }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [section, setSection] = useState("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 120);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 120);
+      const delta = y - last;
+      if (Math.abs(delta) > 8) {
+        setHidden(delta > 0 && y > 480);
+        last = y;
+      }
+      const mid = window.innerHeight * 0.45;
+      let found = "";
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= mid && rect.bottom >= mid) found = id;
+      }
+      setSection(found);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -38,7 +60,7 @@ export function Nav({ onBook, onBlog }: { onBook: () => void; onBlog: () => void
           aria-hidden
         />
       )}
-      <header className="fixed inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-[70] flex justify-center px-3 sm:bottom-5 sm:px-4">
+      <header data-hidden={hidden && !open ? "true" : "false"} className="nav-dock fixed inset-x-0 bottom-[max(14px,env(safe-area-inset-bottom))] z-[70] flex justify-center px-3 sm:bottom-5 sm:px-4">
         <div className="relative w-full max-w-[640px]">
           {open && (
             <div
@@ -142,7 +164,7 @@ export function Nav({ onBook, onBlog }: { onBook: () => void; onBlog: () => void
                   </li>
                 ) : (
                   <li key={link.label}>
-                    <a href={link.href} className="flex h-9 items-center rounded-full px-3.5 text-[14px] text-ink transition-colors hover:bg-surface hover:text-ink-deep">
+                    <a href={link.href} className={cn("flex h-9 items-center rounded-full px-3.5 text-[14px] text-ink transition-colors hover:bg-surface hover:text-ink-deep", section === (link.href ?? "").slice(1) && "nav-link-active")}>
                       {link.label}
                     </a>
                   </li>

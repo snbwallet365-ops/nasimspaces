@@ -1868,3 +1868,25 @@ button {
   .profile-card { max-width: 320px; aspect-ratio: 1 / 1; }
   .profile-card img { object-position: center 14%; }
 }
+
+/* ---------- scroll-scrubbed words ---------- */
+.scrub-word {
+  --p: 0;
+  display: inline;
+  color: color-mix(in srgb, var(--color-ink) calc(var(--p) * 100%), rgb(76 77 97 / 0.16));
+  filter: blur(calc((1 - var(--p)) * 1.6px));
+  transition: color 0.12s linear, filter 0.12s linear;
+}
+
+.scrub-word--blue {
+  background: linear-gradient(transparent 62%, rgb(22 202 253 / calc(var(--p) * 0.38)) 62%);
+}
+
+.scrub-word--pink {
+  background: linear-gradient(transparent 62%, rgb(255 46 147 / calc(var(--p) * 0.3)) 62%);
+}
+
+/* ---------- native bottom bar behaviour ---------- */
+.nav-dock { transition: transform 0.5s var(--ease), opacity 0.4s var(--ease); }
+.nav-dock[data-hidden="true"] { transform: translateY(calc(100% + 28px)); opacity: 0; }
+.nav-link-active { color: var(--color-ink-deep); background: rgb(255 255 255 / 0.9); box-shadow: 0 1px 2px rgb(20 22 40 / 0.08); }
